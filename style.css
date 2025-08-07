@@ -1,0 +1,265 @@
+/* Genel yazı fontu */
+body, button, input, h1, h2, h3, h4, h5, h6, li, span, div {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+}
+
+/* Arka plan siyah olacak */
+body {
+  background-color: black;
+}
+
+/* Türkiye haritası çizgileri ve neon efekti */
+path {
+  fill: #d2b48c;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  transition: fill 0.2s ease;
+  filter: drop-shadow(0 0 4px white);
+}
+
+path:hover {
+  fill: #a67c52;
+  cursor: pointer;
+}
+
+/* Savaşçı ekle butonu */
+#add-warrior-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  background-color: #614e3c;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  display: inline-block;
+  width: auto;
+  white-space: nowrap;
+}
+
+/* Savaşçı paneli */
+#warrior-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffbe6;
+  border: 2px solid #ccc0a2;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+}
+
+#warrior-panel.hidden {
+  display: none;
+}
+
+#warrior-panel input[type="text"] {
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#warrior-panel input[type="color"] {
+  height: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#warrior-panel button {
+  padding: 10px;
+  font-weight: bold;
+  background: #8d6e4a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Sağ üstteki reset butonu */
+#reset-game-btn {
+  position: fixed;
+  top: 80px;
+  right: 30px;
+  background-color: #f5e8ce;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+#reset-game-btn:hover {
+  background-color: #e0cfa0;
+}
+
+/* Savaşçı listesi kutusu */
+#warrior-list {
+  position: fixed;
+  top: 100px;
+  left: 10px;           /* 👈 sağ yerine sol tarafta konumlandırma */
+  max-height: 800px;
+  overflow-y: auto;
+  width: 200px;
+  list-style: none;
+  padding-left: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Savaşçı listesi elemanları */
+#warrior-list li {
+  padding: 4px;
+  margin-bottom: 4px;
+  background-color: #f5e8ce;
+  color: #111;
+  border-radius: 4px;
+  font-size: 13px; /* biraz küçülttük */
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Silinme bildirimi */
+#notification {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+#notification.hidden {
+  display: none;
+}
+
+#notification-content {
+  background: #fffbe6;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  position: relative;
+  max-width: 400px;
+  text-align: left;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#notification-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#notification-color-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+#add-protection-btn {
+  position: fixed;
+  top: 70px;           /* SAVAŞÇI EKLE'nin altı */
+  right: 15px;
+  padding: 10px 16px;
+  background-color: #614e3c;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+}
+
+#protection-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffbe6;
+  border: 2px solid #ccc0a2;
+  border-radius: 10px;
+  padding: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+}
+#protection-panel.hidden {
+  display: none;
+}
+#protection-panel input {
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+#protection-panel button {
+  padding: 10px;
+  font-weight: bold;
+  background: #8d6e4a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+
+/* RGB Glow efekti */
+@keyframes glowRGB {
+  0% { stroke: red; }
+  33% { stroke: lime; }
+  66% { stroke: blue; }
+  100% { stroke: red; }
+}
+
+.glow-border {
+  stroke-width: 2;
+  stroke: red;
+  animation: glowRGB 3s infinite;
+  fill: inherit;
+}
+
+#remove-city-btn {
+  position: fixed;
+  top: 120px; /* Koruma Ekle butonunun altına */
+  right: 15px;
+  padding: 10px 16px;
+  background-color: #8b3e3e;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+}
+
+
+
